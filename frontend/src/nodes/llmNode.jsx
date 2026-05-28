@@ -1,34 +1,50 @@
-// llmNode.js
+import { Position } from "reactflow";
+import { BaseNode } from "../components/BaseNode";
 
-import { Handle, Position } from 'reactflow';
-
-export const LLMNode = ({ id, data }) => {
+export const LLMNode = ({ id }) => {
+  const handles = [
+    {
+      type: "target",
+      position: Position.Left,
+      id: `${id}-system`,
+      top: "33%",
+    },
+    {
+      type: "target",
+      position: Position.Left,
+      id: `${id}-prompt`,
+      top: "66%",
+    },
+    {
+      type: "source",
+      position: Position.Right,
+      id: `${id}-response`,
+      top: "50%",
+    },
+  ];
 
   return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-system`}
-        style={{top: `${100/3}%`}}
-      />
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-prompt`}
-        style={{top: `${200/3}%`}}
-      />
-      <div>
-        <span>LLM</span>
+    <BaseNode title="LLM" handles={handles}>
+      <div className="space-y-2">
+        <p className="text-sm text-gray-300">
+          AI Language Model
+        </p>
+
+        <div
+          className="
+            rounded-xl
+            border
+            border-[#374151]
+            bg-[#1F2937]
+            px-3
+            py-3
+            text-xs
+            text-gray-400
+          "
+        >
+          Processes prompts and generates responses.
+        </div>
       </div>
-      <div>
-        <span>This is a LLM.</span>
-      </div>
-      <Handle
-        type="source"
-        position={Position.Right}
-        id={`${id}-response`}
-      />
-    </div>
+    </BaseNode>
   );
-}
+};

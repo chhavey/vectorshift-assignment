@@ -1,35 +1,51 @@
-// textNode.js
-
-import { useState } from 'react';
-import { Handle, Position } from 'reactflow';
+import { useState } from "react";
+import { Position } from "reactflow";
+import { BaseNode } from "../components/BaseNode";
 
 export const TextNode = ({ id, data }) => {
-  const [currText, setCurrText] = useState(data?.text || '{{input}}');
+  const [currText, setCurrText] = useState(
+    data?.text || "{{input}}"
+  );
 
-  const handleTextChange = (e) => {
-    setCurrText(e.target.value);
-  };
+  const handles = [
+    {
+      type: "source",
+      position: Position.Right,
+      id: `${id}-output`,
+      top: "50%",
+    },
+  ];
 
   return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <div>
-        <span>Text</span>
-      </div>
-      <div>
-        <label>
-          Text:
-          <input 
-            type="text" 
-            value={currText} 
-            onChange={handleTextChange} 
-          />
-        </label>
-      </div>
-      <Handle
-        type="source"
-        position={Position.Right}
-        id={`${id}-output`}
-      />
-    </div>
+    <BaseNode
+      title="Text"
+      handles={handles}
+      width={320}
+    >
+      <label className="flex flex-col gap-2">
+        <span className="text-xs text-gray-400">
+          Text Content
+        </span>
+
+        <textarea
+          value={currText}
+          onChange={(e) => setCurrText(e.target.value)}
+          rows={4}
+          className="
+            min-h-25
+            resize-none
+            rounded-xl
+            border
+            border-[#374151]
+            bg-[#1F2937]
+            px-3
+            py-3
+            text-sm
+            text-white
+            outline-none
+          "
+        />
+      </label>
+    </BaseNode>
   );
-}
+};
