@@ -26,7 +26,7 @@ export const LLMNode = ({ id }) => {
   return (
     <BaseNode title="LLM" handles={handles}>
       <div className="space-y-2">
-        <p className="text-sm text-gray-300">
+        <p className="text-sm font-medium text-[rgba(15,19,26,0.72)]">
           AI Language Model
         </p>
 
@@ -34,12 +34,13 @@ export const LLMNode = ({ id }) => {
           className="
             rounded-xl
             border
-            border-[#374151]
-            bg-[#1F2937]
+            border-[rgba(109,110,238,0.22)]
+            bg-[rgba(109,110,238,0.08)]
             px-3
             py-3
             text-xs
-            text-gray-400
+            leading-5
+            text-[rgba(15,19,26,0.64)]
           "
         >
           Processes prompts and generates responses.

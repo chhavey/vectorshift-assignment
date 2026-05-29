@@ -5,13 +5,19 @@ export const NodeInput = (props) => {
       className="
         rounded-xl
         border
-        border-[#374151]
-        bg-[#1F2937]
+        border-[rgba(109,110,238,0.3)]
+        bg-white/80
         px-3
         py-2
         text-sm
-        text-white
+        text-(--color-ink)
         outline-none
+        transition
+        placeholder:text-[rgba(15,19,26,0.38)]
+        focus:border-(--color-accent)
+        focus:bg-white
+        focus:ring-4
+        focus:ring-[rgba(109,110,238,0.14)]
       "
     />
   );

@@ -1,4 +1,4 @@
-export const DraggableNode = ({ type, label }) => {
+export const DraggableNode = ({ type, label, icon: Icon }) => {
     const onDragStart = (event, nodeType) => {
       const appData = { nodeType }
       event.target.style.cursor = 'grabbing';
@@ -8,23 +8,20 @@ export const DraggableNode = ({ type, label }) => {
   
     return (
       <div
-        className={type}
+        className={`${type} group flex h-16 w-full cursor-grab flex-col items-center justify-center gap-1 rounded-2xl border border-[rgba(109,110,238,0.38)] bg-white/80 px-3 text-(--color-ink) shadow-[0_10px_26px_rgba(15,19,26,0.07)] transition hover:-translate-y-0.5 hover:border-(--color-accent) hover:bg-[rgba(109,110,238,0.08)] hover:shadow-[0_16px_34px_rgba(109,110,238,0.16)] active:cursor-grabbing md:w-24 md:min-w-24`}
         onDragStart={(event) => onDragStart(event, type)}
         onDragEnd={(event) => (event.target.style.cursor = 'grab')}
-        style={{ 
-          cursor: 'grab', 
-          minWidth: '80px', 
-          height: '60px',
-          display: 'flex', 
-          alignItems: 'center', 
-          borderRadius: '8px',
-          backgroundColor: '#1C2536',
-          justifyContent: 'center', 
-          flexDirection: 'column'
-        }} 
         draggable
+        title={`Drag "${label}" onto the canvas`}
       >
-          <span style={{ color: '#fff' }}>{label}</span>
+          {Icon && (
+            <span className="text-(--color-accent)">
+              <Icon size={17} />
+            </span>
+          )}
+          <span className="font-title text-base leading-none tracking-[-0.04em]">
+            {label}
+          </span>
       </div>
     );
   };

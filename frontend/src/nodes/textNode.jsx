@@ -33,13 +33,18 @@ export const TextNode = ({ id, data }) => {
                 resize-none
                 rounded-xl
                 border
-                border-[#374151]
-                bg-[#1F2937]
+                border-[rgba(109,110,238,0.3)]
+                bg-white/80
                 px-3
                 py-3
                 text-sm
-                text-white
+                text-(--color-ink)
                 outline-none
+                transition
+                focus:border-(--color-accent)
+                focus:bg-white
+                focus:ring-4
+                focus:ring-[rgba(109,110,238,0.14)]
                 "
         />
         </FormField>
