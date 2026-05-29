@@ -4,14 +4,14 @@ import { SubmitButton } from './submit';
 
 function App() {
   return (
-    <div className="flex h-screen overflow-hidden bg-[var(--color-cream)] px-4 py-3 text-[var(--color-ink)] sm:px-5 md:px-7 md:py-4">
-      <div className="mx-auto flex h-full w-full max-w-[1536px] flex-col gap-3">
+    <div className="flex h-screen overflow-hidden bg-(--color-cream) px-4 py-3 text-(--color-ink) sm:px-5 md:px-7 md:py-4">
+      <div className="mx-auto flex h-full w-full max-w-384 flex-col gap-3">
         <header className="flex shrink-0 flex-col-reverse items-center justify-center gap-3 text-center md:flex-row md:items-start md:justify-between md:gap-6 md:text-left">
           <div className="max-w-2xl">
-            <p className="mb-1 hidden text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--color-brown)] md:block">
+            <p className="mb-1 hidden text-[11px] font-semibold uppercase tracking-[0.3em] text-(--color-brown) md:block">
               Pipeline Builder
             </p>
-            <h1 className="font-title text-3xl leading-none tracking-[-0.06em] text-[var(--color-ink)] md:text-5xl">
+            <h1 className="font-title text-3xl leading-none tracking-[-0.06em] text-(--color-ink) md:text-5xl">
               Pipeline Studio.
             </h1>
             <p className="mx-auto mt-2 max-w-xl text-base leading-6 text-[rgba(15,19,26,0.78)] md:mx-0">
@@ -23,7 +23,7 @@ function App() {
             <a href="/" className="nav-logo">
               Vector<em>Shift</em>
             </a>
-            <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-brown)]">
+            <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-(--color-brown)">
               Frontend Assessment
             </p>
           </div>
