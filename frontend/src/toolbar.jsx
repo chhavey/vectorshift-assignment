@@ -48,7 +48,7 @@ export const PipelineToolbar = () => {
 
         <button
           onClick={() => setShowMore((v) => !v)}
-          className="flex h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-[rgba(109,110,238,0.38)] bg-transparent px-3 text-[var(--color-accent)] transition hover:border-[var(--color-accent)] hover:bg-[rgba(109,110,238,0.06)] md:w-24 md:min-w-24"
+          className="flex h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-[rgba(109,110,238,0.38)] bg-transparent px-3 text-(--color-accent) transition hover:border-(--color-accent) hover:bg-[rgba(109,110,238,0.06)] md:w-24 md:min-w-24"
         >
           {showMore ? <LuChevronUp size={14} /> : <LuChevronDown size={14} />}
           <span className="font-title text-sm leading-none tracking-[-0.03em]">

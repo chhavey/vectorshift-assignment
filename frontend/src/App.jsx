@@ -11,10 +11,10 @@ function App() {
             <p className="mb-1 hidden text-[11px] font-semibold uppercase tracking-[0.3em] text-(--color-brown) md:block">
               Pipeline Builder
             </p>
-            <h1 className="font-title text-3xl leading-none tracking-[-0.06em] text-(--color-ink) md:text-5xl">
+            <h1 className="hidden font-title text-3xl leading-none tracking-[-0.06em] text-(--color-ink) md:block md:text-5xl">
               Pipeline Studio.
             </h1>
-            <p className="mx-auto mt-2 max-w-xl text-base leading-6 text-[rgba(15,19,26,0.78)] md:mx-0">
+            <p className="mx-auto mt-2 hidden max-w-xl text-base leading-6 text-[rgba(15,19,26,0.78)] md:block md:mx-0">
               A refined drag-and-drop canvas for composing nodes with clarity and restraint.
             </p>
           </div>

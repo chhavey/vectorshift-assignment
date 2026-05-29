@@ -47,8 +47,8 @@ export const TextNode = ({ id, data }) => {
           <div className="flex flex-col gap-1.5">
             {variables.map((v) => (
               <div key={v} className="flex items-center gap-2 rounded-lg border border-[rgba(109,110,238,0.22)] bg-[rgba(109,110,238,0.07)] px-2.5 py-1">
-                <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
-                <span className="font-mono text-xs text-[var(--color-accent)]">{`{{${v}}}`}</span>
+                <span className="h-2 w-2 rounded-full bg-(--color-accent)" />
+                <span className="font-mono text-xs text-(--color-accent)">{`{{${v}}}`}</span>
               </div>
             ))}
           </div>
