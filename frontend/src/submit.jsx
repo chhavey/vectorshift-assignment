@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useStore } from './store';
 
 const ResultModal = ({ result, onClose }) => (
@@ -46,19 +46,8 @@ export const SubmitButton = () => {
   const [error, setError] = useState(null);
   const { nodes, edges } = useStore();
 
-  // ⌘+Enter / Ctrl+Enter shortcut
-  useEffect(() => {
-    const handler = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-        e.preventDefault();
-        if (!loading) handleRun();
-      }
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  });
-
-  const handleRun = async () => {
+  const handleRun = useCallback(async () => {
+    if (loading) return;
     setLoading(true);
     setError(null);
     try {
@@ -74,7 +63,19 @@ export const SubmitButton = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [nodes, edges, loading]);
+
+  // ⌘+Enter / Ctrl+Enter shortcut
+  useEffect(() => {
+    const handler = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault();
+        handleRun();
+      }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [handleRun]);
 
   return (
     <>
