@@ -51,7 +51,7 @@ export const SubmitButton = () => {
     setLoading(true);
     setError(null);
     try {
-      const base = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      const base = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_URL_LOCAL;
       const res = await fetch(`${base}/pipelines/parse`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
